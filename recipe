@@ -37,13 +37,13 @@ def main_recipe_converter():
         
         elif choice == "2":
             table_spoon = float(input("Enter the number of table spoons: "))
-            result = table_to_tea_spoon(table_spoon)
+            result = round(table_to_tea_spoon(table_spoon), 2)
             print(f"The result is: {result} tea spoons.")
         
         elif choice == "3":
             grams = float(input("Enter how many grams: "))
             ingredient = input("What ingredient would you like to convert? (Sugar, Butter, Cocoa Powder)")
-            result = grams_to_cups(grams, ingredient)
+            result = round(grams_to_cups(grams, ingredient), 2)
             print(f"The result is: {result} cups.")
         
         elif choice == "4":
