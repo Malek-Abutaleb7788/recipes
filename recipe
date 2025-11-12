@@ -1,0 +1,56 @@
+def cups_to_grams(cups, ingredient):
+    conversion_rate={"sugar":200, "butter": 175, "cocoa powder": 30}
+    if ingredient in conversion_rate:
+        grams = cups*conversion_rate[ingredient]
+        return grams
+    else:
+        return "conversion rate for this ingredient is not provided"
+
+#converting table spoons to tea spoons
+def table_to_tea_spoon(table_spoon):
+    return table_spoon * 3
+
+#grams to cups
+def grams_to_cups(grams, ingredient):
+    conversion_rate={"sugar": 200, "butter": 175, "cocoa powder": 30}
+    if ingredient in conversion_rate:
+        cups = grams/conversion_rate[ingredient]
+        return cups
+    else:
+        return "conversion rate for this ingredient is not provided"
+
+#main program
+def main_recipe_converter():
+    while True:
+        print("\nRecipe Converter App")
+        print("1. Convert cups to grams")
+        print("2. Convert table spoons to tea spoons")
+        print("3. Convert grams to cups")
+        print("4. Exit")
+        
+        choice = input("Choose an option from 1 to 4: ")
+        if choice == "1":
+            cups = float(input("Enter the number of cups: "))
+            ingredient = input("What ingredient would you like to convert? (Sugar, Butter, Cocoa Powder)")
+            result = cups_to_grams(cups, ingredient)
+            print(f"The result is: {result}g.")
+        
+        elif choice == "2":
+            table_spoon = float(input("Enter the number of table spoons: "))
+            result = table_to_tea_spoon(table_spoon)
+            print(f"The result is: {result} tea spoons.")
+        
+        elif choice == "3":
+            grams = float(input("Enter how many grams: "))
+            ingredient = input("What ingredient would you like to convert? (Sugar, Butter, Cocoa Powder)")
+            result = grams_to_cups(grams, ingredient)
+            print(f"The result is: {result} cups.")
+        
+        elif choice == "4":
+            print("Thank you for using the app")
+            break
+
+        else:
+            print("Please enter a valid option")
+
+main_recipe_converter()
